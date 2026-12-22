@@ -4,8 +4,9 @@ A bar widget for [Omarchy Sweaters](https://github.com/ayandexyz/omarchy-sweater
 which knits a border around every window on Hyprland. 🧶
 
 Left click opens the options: pause the sweaters, turn them off for the focused
-app, knit the bar itself, and pick the width, pattern, colours and how unfocused
-windows look. Right click pauses or resumes.
+app, knit the bar itself and the titlebars of floating windows, and pick the
+width, pattern, colours and how unfocused windows look. Right click pauses or
+resumes.
 
 The pattern you pick applies everywhere: every window gets it, and so does the
 bar when it is knitted.
@@ -32,7 +33,7 @@ it, the card says so and does nothing else.
    says if any is missing. One command, so a failed step stops the rest:
 
    ```sh
-   git clone https://github.com/ayandexyz/omarchy-sweaters && cd omarchy-sweaters && git checkout --detach 6fd5ccac497cb4d35a85ab33c9a991c71bfb648f && make check-deps && scripts/install.sh --no-widget
+   git clone https://github.com/ayandexyz/omarchy-sweaters && cd omarchy-sweaters && git checkout --detach b07cff340454b704dc05735fd258bd5fd78432ec && make check-deps && scripts/install.sh --no-widget
    ```
 
    That puts the program in `~/.local/bin/omarchy-sweaters` and adds a systemd
@@ -66,8 +67,8 @@ background back if it was knitted.
   whenever it changes, to show the current settings.
 - **Runs** `omarchy-sweaters status` when the card opens (output capped at
   4 KiB, three seconds at most), and `omarchy-sweaters` with a fixed word list
-  (`pause`, `resume`, `toggle`, `app on|off`, `bar on|off`, `width N`,
-  `pattern NAME`, `colours NAME`, `inactive NAME`) when you click.
+  (`pause`, `resume`, `toggle`, `app on|off`, `bar on|off`, `titlebar on|off`,
+  `width N`, `pattern NAME`, `colours NAME`, `inactive NAME`) when you click.
 - **Lists** every pattern with `omarchy-sweaters pattern` when you open *All
   patterns* (capped at 16 KiB, three seconds at most). A pattern picked there
   is the one value that comes from another program: its name must be one that
