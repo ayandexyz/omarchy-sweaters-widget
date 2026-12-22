@@ -1,0 +1,82 @@
+# Sweaters bar widget
+
+A bar widget for [Omarchy Sweaters](https://github.com/ayandexyz/omarchy-sweaters),
+which knits a border around every window on Hyprland. 🧶
+
+Left click opens the options: pause the sweaters, turn them off for the focused
+app, knit the bar itself, and pick the width, pattern, colours and how unfocused
+windows look. Right click pauses or resumes.
+
+The pattern you pick applies everywhere: every window gets it, and so does the
+bar when it is knitted.
+
+This widget only controls the sweaters. The knitting is done by the
+`omarchy-sweaters` program, which you install separately (see below). Without
+it, the card says so and does nothing else.
+
+## Requirements
+
+- Omarchy with its Quickshell bar.
+- The `omarchy-sweaters` program on your `PATH`, from
+  [ayandexyz/omarchy-sweaters](https://github.com/ayandexyz/omarchy-sweaters).
+- `timeout`, `head` and `sh`, which every Omarchy install has (coreutils).
+
+## Installation
+
+1. Install the program. It is built from source for your user only, with no
+   sudo, at the exact commit this widget was checked against. `--no-widget`
+   leaves the widget to step 2:
+
+   ```sh
+   git clone https://github.com/ayandexyz/omarchy-sweaters
+   cd omarchy-sweaters
+   git checkout --detach 702049889833e46cb86b6b7bd4ae072d1bcf2198
+   make check-deps                     # clang or gcc, make, pkg-config, wayland-scanner,
+                                       # and cairo, libpng, json-c, wayland-client
+   scripts/install.sh --no-widget
+   ```
+
+   That puts the program in `~/.local/bin/omarchy-sweaters` and adds a systemd
+   user service, `omarchy-sweaters.service`, so it runs now and with every
+   session. Its settings live in `~/.config/omarchy-sweaters/`.
+
+2. Add the widget:
+
+   ```sh
+   omarchy plugin add https://github.com/ayandexyz/omarchy-sweaters-widget --enable
+   ```
+
+## Removal
+
+```sh
+omarchy plugin remove io.github.ayandexyz.omarchy-sweaters
+```
+
+To remove the program too, from its folder:
+
+```sh
+make uninstall          # or scripts/uninstall.sh --purge to drop your settings too
+```
+
+That stops and removes the service and the program, and gives the bar its own
+background back if it was knitted.
+
+## What it does on your machine
+
+- **Reads** `~/.config/omarchy-sweaters/settings.conf` (at most 16 KiB),
+  whenever it changes, to show the current settings.
+- **Runs** `omarchy-sweaters status` when the card opens (output capped at
+  4 KiB, three seconds at most), and `omarchy-sweaters` with a fixed word list
+  (`pause`, `resume`, `toggle`, `app on|off`, `bar on|off`, `width N`,
+  `pattern NAME`, `colours NAME`, `inactive NAME`) when you click. No value
+  from a file or another program is ever passed to a command.
+- **Writes** nothing itself. The `omarchy-sweaters` commands save your choice
+  to its settings file. *Knit this bar*, only when you turn it on, sets the
+  Omarchy bar's background to none so the wool shows through
+  (`omarchy bar background none`), and turning it off puts your old background
+  back.
+- No network access, no credentials, no privileges.
+
+## License
+
+GPL-3.0, like Omarchy Sweaters. See [LICENSE](LICENSE).
