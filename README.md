@@ -23,17 +23,16 @@ it, the card says so and does nothing else.
 
 ## Installation
 
-1. Install the program. It is built from source for your user only, with no
-   sudo, at the exact commit this widget was checked against. `--no-widget`
-   leaves the widget to step 2:
+1. Install the program. It is built from source, for your user only and
+   without root, at the exact commit this widget was checked against.
+   `--no-widget` leaves the widget to step 2.
+
+   It needs clang or gcc, make, pkg-config, wayland-scanner, and the cairo,
+   libpng, json-c and wayland-client development files; `make check-deps`
+   says if any is missing. One command, so a failed step stops the rest:
 
    ```sh
-   git clone https://github.com/ayandexyz/omarchy-sweaters
-   cd omarchy-sweaters
-   git checkout --detach 702049889833e46cb86b6b7bd4ae072d1bcf2198
-   make check-deps                     # clang or gcc, make, pkg-config, wayland-scanner,
-                                       # and cairo, libpng, json-c, wayland-client
-   scripts/install.sh --no-widget
+   git clone https://github.com/ayandexyz/omarchy-sweaters && cd omarchy-sweaters && git checkout --detach 4f9ed0b1e7a5b9b590a8d5b6222c2e7697c67e79 && make check-deps && scripts/install.sh --no-widget
    ```
 
    That puts the program in `~/.local/bin/omarchy-sweaters` and adds a systemd
