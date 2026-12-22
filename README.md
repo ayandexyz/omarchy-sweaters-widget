@@ -32,7 +32,7 @@ it, the card says so and does nothing else.
    says if any is missing. One command, so a failed step stops the rest:
 
    ```sh
-   git clone https://github.com/ayandexyz/omarchy-sweaters && cd omarchy-sweaters && git checkout --detach 010cb5073e175f60df8b39af4c2a89b812c5d94b && make check-deps && scripts/install.sh --no-widget
+   git clone https://github.com/ayandexyz/omarchy-sweaters && cd omarchy-sweaters && git checkout --detach 6fd5ccac497cb4d35a85ab33c9a991c71bfb648f && make check-deps && scripts/install.sh --no-widget
    ```
 
    That puts the program in `~/.local/bin/omarchy-sweaters` and adds a systemd
@@ -67,8 +67,13 @@ background back if it was knitted.
 - **Runs** `omarchy-sweaters status` when the card opens (output capped at
   4 KiB, three seconds at most), and `omarchy-sweaters` with a fixed word list
   (`pause`, `resume`, `toggle`, `app on|off`, `bar on|off`, `width N`,
-  `pattern NAME`, `colours NAME`, `inactive NAME`) when you click. No value
-  from a file or another program is ever passed to a command.
+  `pattern NAME`, `colours NAME`, `inactive NAME`) when you click.
+- **Lists** every pattern with `omarchy-sweaters pattern` when you open *All
+  patterns* (capped at 16 KiB, three seconds at most). A pattern picked there
+  is the one value that comes from another program: its name must be one that
+  list just printed and made only of letters, digits, `.`, `_` and `-`, and it
+  is passed as its own argument with no shell reading it. Every other value
+  comes from the widget's own word list.
 - **Writes** nothing itself. The `omarchy-sweaters` commands save your choice
   to its settings file. *Knit this bar*, only when you turn it on, sets the
   Omarchy bar's background to none so the wool shows through
