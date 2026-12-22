@@ -32,7 +32,7 @@ it, the card says so and does nothing else.
    says if any is missing. One command, so a failed step stops the rest:
 
    ```sh
-   git clone https://github.com/ayandexyz/omarchy-sweaters && cd omarchy-sweaters && git checkout --detach 4f9ed0b1e7a5b9b590a8d5b6222c2e7697c67e79 && make check-deps && scripts/install.sh --no-widget
+   git clone https://github.com/ayandexyz/omarchy-sweaters && cd omarchy-sweaters && git checkout --detach 010cb5073e175f60df8b39af4c2a89b812c5d94b && make check-deps && scripts/install.sh --no-widget
    ```
 
    That puts the program in `~/.local/bin/omarchy-sweaters` and adds a systemd
